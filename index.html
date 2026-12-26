@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101116" />
+    <title>Stickman Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Stickman Studio home">
+          <span class="brand-mark" aria-hidden="true">◉</span>
+          <span>stickman<span class="brand-light">studio</span></span>
+        </a>
+        <button class="avatar" aria-label="Profile">J</button>
+      </header>
+
+      <main id="home">
+        <section class="intro">
+          <div class="eyebrow"><span class="live-dot"></span> YOUR NEXT VIDEO STARTS HERE</div>
+          <h1>Make an idea<br /><span>come to life.</span></h1>
+          <p>Build a stickman video, one simple step at a time.</p>
+        </section>
+
+        <form id="studio-form">
+          <section class="panel idea-panel">
+            <div class="section-heading"><span class="step">01</span><h2>What’s your video about?</h2></div>
+            <label class="sr-only" for="idea">Your idea, script, or link</label>
+            <textarea id="idea" rows="4" maxlength="2000" placeholder="Tell your story, paste a script, or drop in a link…"></textarea>
+            <div class="input-footer"><span id="char-count">0 / 2,000</span><button type="button" class="text-button" id="example-button">Try an example ↗</button></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading"><span class="step">02</span><h2>Pick your engine</h2></div>
+            <div class="engine-switch" role="group" aria-label="Video engine">
+              <button type="button" class="engine-card selected" data-engine="code" aria-pressed="true">
+                <span class="engine-icon">⌘</span><span class="engine-name">Code engine</span><span class="engine-note">Consistent · renders locally</span>
+                <span class="check">✓</span>
+              </button>
+              <button type="button" class="engine-card" data-engine="model" aria-pressed="false">
+                <span class="engine-icon">✳</span><span class="engine-name">Model engine</span><span class="engine-note">Fluid · cinematic motion</span>
+                <span class="check">✓</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel style-panel">
+            <div class="section-heading"><span class="step">03</span><h2>Choose a style</h2></div>
+            <div class="style-scroll" role="group" aria-label="Visual style">
+              <button type="button" class="style-card chosen" data-style="Classic black & white" aria-pressed="true"><span class="style-art art-classic">☻</span><span>Classic B&W</span></button>
+              <button type="button" class="style-card" data-style="Modern pop" aria-pressed="false"><span class="style-art art-pop">✳</span><span>Modern pop</span></button>
+              <button type="button" class="style-card" data-style="Cozy storytelling" aria-pressed="false"><span class="style-art art-cozy">☾</span><span>Cozy story</span></button>
+              <button type="button" class="style-card" data-style="Pixel theater" aria-pressed="false"><span class="style-art art-pixel">▦</span><span>Pixel theater</span></button>
+              <button type="button" class="style-card" data-style="Whiteboard animation" aria-pressed="false"><span class="style-art art-board">✎</span><span>Whiteboard</span></button>
+            </div>
+            <button type="button" class="browse-styles" id="more-styles">Explore all 20 styles <span>→</span></button>
+          </section>
+
+          <section class="panel settings-panel">
+            <div class="section-heading"><span class="step">04</span><h2>Set your format</h2></div>
+            <div class="format-row">
+              <div><span class="setting-label">VIDEO SHAPE</span><p>Choose where it’ll live</p></div>
+              <div class="format-options" role="group" aria-label="Video shape">
+                <button type="button" class="format-button" data-format="16:9" aria-pressed="false"><span class="shape landscape"></span>16:9</button>
+                <button type="button" class="format-button active" data-format="9:16" aria-pressed="true"><span class="shape portrait"></span>9:16</button>
+              </div>
+            </div>
+            <div class="setting-divider"></div>
+            <label class="toggle-row" for="voiceover"><span><strong>Voiceover</strong><small>Add narration to the video</small></span><input id="voiceover" type="checkbox" checked /><span class="toggle-ui"></span></label>
+            <label class="toggle-row" for="captions"><span><strong>Captions</strong><small>Make every word easy to follow</small></span><input id="captions" type="checkbox" checked /><span class="toggle-ui"></span></label>
+          </section>
+
+          <button class="create-button" type="submit"><span>Build my video brief</span><span aria-hidden="true">↗</span></button>
+          <p class="fine-print">Your choices are saved in this session. Generation happens with your AI agent.</p>
+        </form>
+
+        <section class="result-panel" id="result" hidden aria-live="polite">
+          <div class="result-top"><div><span class="eyebrow">READY FOR YOUR AGENT</span><h2>Your video brief</h2></div><button type="button" class="close-result" id="close-result" aria-label="Close brief">×</button></div>
+          <pre id="brief-text"></pre>
+          <button type="button" class="copy-button" id="copy-button">Copy brief <span>▢</span></button>
+          <p id="copy-status" class="copy-status"></p>
+        </section>
+
+        <section class="tip-card"><span class="tip-icon">✦</span><div><strong>A little tip</strong><p>Short videos work best with one clear idea and a strong opening line.</p></div></section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#home"><span>✳</span> Create</a>
+        <button class="nav-item" type="button" id="projects-button"><span>▤</span> Projects</button>
+        <a class="nav-item" href="https://github.com/doorlessai/stickman-video-director" target="_blank" rel="noreferrer"><span>↗</span> Guide</a>
+      </nav>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
